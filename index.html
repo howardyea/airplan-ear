@@ -35,7 +35,6 @@
       line-height: 1.65;
     }
 
-    /* 避免點擊導覽列跳轉時標題被固定選單遮住 */
     section[id],
     h2[id],
     div[id],
@@ -125,7 +124,6 @@
       background-color: var(--primary-blue);
     }
 
-    /* 漢堡選單按鈕（電腦版隱藏） */
     .menu-toggle {
       display: none;
       background: none;
@@ -149,7 +147,6 @@
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* 按下後變成 X 的動畫 */
     .menu-toggle.active span:nth-child(1) {
       transform: translateY(7.5px) rotate(45deg);
     }
@@ -162,7 +159,7 @@
       transform: translateY(-7.5px) rotate(-45deg);
     }
 
-    /* 主視覺 Hero Section - 調淡左側遮罩讓 archive_e6b2f7_7.jpeg 清楚浮現 */
+    /* 主視覺 Hero Section */
     .hero {
       background-color: var(--dark-blue);
       background-image:
@@ -280,6 +277,12 @@
       align-items: stretch;
     }
 
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+    }
+
     .card {
       background-color: var(--white);
       border-radius: 14px;
@@ -287,6 +290,7 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-direction: column;
+      width: 100%;
       transition: transform 0.25s, box-shadow 0.25s;
     }
 
@@ -375,9 +379,27 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
       font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      opacity: 0.9;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      opacity: 1;
     }
 
     /* ===== 手機版 RWD 與漢堡選單 ===== */
@@ -399,12 +421,10 @@
         font-size: 11px;
       }
 
-      /* 顯示漢堡選單按鈕 */
       .menu-toggle {
         display: flex;
       }
 
-      /* 手機版下拉選單樣式 */
       nav {
         display: none;
         position: absolute;
@@ -436,7 +456,6 @@
         padding: 11px 16px;
       }
 
-      /* 手機版 Hero 自適應調整 */
       .hero {
         background-image:
           linear-gradient(to bottom, rgba(7, 44, 98, 0.78) 0%, rgba(7, 44, 98, 0.35) 100%),
@@ -532,7 +551,6 @@
         </div>
       </a>
 
-      <!-- 手機版漢堡選單按鈕 -->
       <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mainNav">
         <span></span>
         <span></span>
@@ -543,8 +561,8 @@
         <a href="intro.html">專題介紹</a>
         <a href="#cause">認識飛機耳</a>
         <a href="solutions.html">緩解攻略</a>
-        <a href="#merch">周邊商品</a>
-        <a href="#exhibition">展覽資訊</a>
+        <a href="merch.html">周邊商品</a>
+        <a href="exhibition.html">展覽資訊</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-ig">追蹤 IG</a>
       </nav>
     </div>
@@ -568,29 +586,35 @@
     <h2 class="section-title">專題核心內容</h2>
     <div class="section-line"></div>
     <div class="cards-grid">
-      <div class="card">
-        <div class="card-img">✈️</div>
-        <div class="card-body">
-          <h3>認識飛機耳成因</h3>
-          <p>解析飛機爬升與下降、快速登山及潛水時，氣壓快速變化造成耳咽管無法及時排氣的不適感。</p>
+      <a href="#cause" class="card-link">
+        <div class="card">
+          <div class="card-img">✈️</div>
+          <div class="card-body">
+            <h3>認識飛機耳成因</h3>
+            <p>解析飛機爬升與下降、快速登山及潛水時，氣壓快速變化造成耳咽管無法及時排氣的不適感。</p>
+          </div>
         </div>
-      </div>
+      </a>
 
-      <div class="card">
-        <div class="card-img">👂</div>
-        <div class="card-body">
-          <h3>實用緩解耳壓攻略</h3>
-          <p>整理配戴飛行耳塞、提前就醫備藥、嚼口香糖與喝水吞嚥等實用方法，協助平衡耳壓。</p>
+      <a href="solutions.html" class="card-link">
+        <div class="card">
+          <div class="card-img">👂</div>
+          <div class="card-body">
+            <h3>實用緩解耳壓攻略</h3>
+            <p>整理配戴飛行耳塞、提前就醫備藥、嚼口香糖與喝水吞嚥等實用方法，協助平衡耳壓。</p>
+          </div>
         </div>
-      </div>
+      </a>
 
-      <div class="card" id="merch">
-        <div class="card-img">🎧</div>
-        <div class="card-body">
-          <h3>專屬旅行周邊</h3>
-          <p>分層收納包、防壓耳塞與環保杯套，從細節守護每一趟飛行與戶外行程。</p>
+      <a href="merch.html" class="card-link">
+        <div class="card">
+          <div class="card-img">🎧</div>
+          <div class="card-body">
+            <h3>專屬旅行周邊</h3>
+            <p>帆布托特包、提把杯套、隨行保溫杯、護頸枕與耳塞盒，從細節守護每一趟飛行與戶外行程。</p>
+          </div>
         </div>
-      </div>
+      </a>
     </div>
   </section>
 
@@ -610,9 +634,15 @@
     </div>
   </section>
 
-  <footer id="exhibition">
+  <footer>
     <div class="footer-container">
       <div>團隊名稱：行動模式｜專題名稱：空前計畫 不絕於耳</div>
+      <div class="footer-links">
+        <a href="intro.html">專題介紹</a>
+        <a href="solutions.html">緩解攻略</a>
+        <a href="merch.html">周邊商品</a>
+        <a href="exhibition.html">展覽資訊</a>
+      </div>
       <div>© 2026 空前計畫 不絕於耳 畢業製作專題</div>
     </div>
   </footer>
@@ -627,7 +657,6 @@
       menuToggle.setAttribute('aria-expanded', isOpen);
     });
 
-    // 點擊任一選單連結後自動收起選單
     mainNav.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mainNav.classList.remove('open');
