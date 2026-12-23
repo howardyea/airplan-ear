@@ -162,24 +162,31 @@
       transform: translateY(-7.5px) rotate(-45deg);
     }
 
-    /* 主視覺 Hero Section */
+    /* 主視覺 Hero Section - 使用生成的主視覺圖作為背景 */
     .hero {
-      background: linear-gradient(135deg, #07326c 0%, #1665c1 55%, #4fa3f7 100%);
+      background-image: linear-gradient(to right, rgba(7, 44, 98, 0.95) 0%, rgba(7, 44, 98, 0.75) 45%, rgba(13, 79, 162, 0.1) 100%), url('archive_e6b2f7_7.jpg');
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
       color: var(--white);
-      padding: 76px 20px 72px;
+      padding: 100px 20px;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
     }
 
     .hero-container {
       max-width: 1140px;
       margin: 0 auto;
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 36px;
+      justify-content: flex-start;
     }
 
     .hero-content {
-      max-width: 620px;
+      max-width: 580px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
     }
 
     .hero-badge {
@@ -193,7 +200,7 @@
     }
 
     .hero-content h2 {
-      font-size: 44px;
+      font-size: 46px;
       font-weight: 900;
       letter-spacing: 1.5px;
       line-height: 1.25;
@@ -202,7 +209,7 @@
 
     .hero-content p {
       font-size: 18px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
       opacity: 0.95;
     }
 
@@ -220,32 +227,24 @@
       font-weight: 700;
       font-size: 15px;
       display: inline-block;
-      transition: transform 0.2s, opacity 0.2s;
+      transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
     }
 
     .btn-primary:hover,
     .btn-secondary:hover {
       transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
 
     .btn-primary {
-      background-color: var(--dark-blue);
-      color: var(--white);
-    }
-
-    .btn-secondary {
       background-color: var(--white);
       color: var(--dark-blue);
     }
 
-    .hero-visual {
-      font-size: 96px;
-      user-select: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      flex-shrink: 0;
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
     }
 
     /* 區塊標題 */
@@ -334,7 +333,6 @@
       border-left: 6px solid var(--primary-blue);
       padding: 26px;
       border-radius: 0 12px 12px 0;
-      margin-bottom: 48px;
     }
 
     .cause-box h3 {
@@ -360,46 +358,6 @@
       border-radius: 999px;
       font-weight: 700;
       font-size: 14px;
-    }
-
-    .solutions-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .solution-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 22px;
-      background-color: #fafcff;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-    }
-
-    .solution-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: var(--primary-blue);
-      color: var(--white);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .solution-text h4 {
-      font-size: 18px;
-      color: var(--dark-blue);
-      margin-bottom: 6px;
-    }
-
-    .solution-text p {
-      color: var(--text-gray);
-      font-size: 15px;
     }
 
     /* 頁尾 */
@@ -475,15 +433,17 @@
         padding: 11px 16px;
       }
 
-      /* 收斂手機版主視覺高度，讓首屏更平衡 */
+      /* 手機版 Hero 自適應調整 */
       .hero {
-        padding: 40px 16px 36px;
+        background-image: linear-gradient(to bottom, rgba(7, 44, 98, 0.88) 0%, rgba(7, 44, 98, 0.6) 100%), url('archive_e6b2f7_7.jpg');
+        background-position: center;
+        padding: 56px 16px;
+        min-height: auto;
+        text-align: center;
       }
 
       .hero-container {
-        flex-direction: column;
-        text-align: center;
-        gap: 20px;
+        justify-content: center;
       }
 
       .hero-badge {
@@ -499,7 +459,7 @@
 
       .hero-content p {
         font-size: 15px;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
       }
 
       .hero-buttons {
@@ -511,11 +471,6 @@
       .btn-secondary {
         padding: 10px 18px;
         font-size: 14px;
-      }
-
-      .hero-visual {
-        font-size: 56px;
-        gap: 16px;
       }
 
       .section,
@@ -531,8 +486,7 @@
         margin-bottom: 28px;
       }
 
-      .cards-grid,
-      .solutions-grid {
+      .cards-grid {
         grid-template-columns: 1fr;
         gap: 16px;
       }
@@ -548,15 +502,10 @@
 
       .cause-box {
         padding: 20px;
-        margin-bottom: 36px;
       }
 
       .cause-box h3 {
         font-size: 19px;
-      }
-
-      .solution-item {
-        padding: 16px;
       }
 
       .footer-container {
@@ -570,7 +519,7 @@
 <body>
   <header>
     <div class="nav-container">
-      <a href="#" class="logo-area">
+      <a href="index.html" class="logo-area">
         <img src="logo.png" alt="空前計畫 不絕於耳 Logo">
         <div class="logo-text">
           <h1>空前計畫 不絕於耳</h1>
@@ -586,9 +535,9 @@
       </button>
 
       <nav id="mainNav">
-        <a href="#core">專題緣起</a>
+        <a href="intro.html">專題介紹</a>
         <a href="#cause">認識飛機耳</a>
-        <a href="#solutions">緩解攻略</a>
+        <a href="solutions.html">緩解攻略</a>
         <a href="#merch">周邊商品</a>
         <a href="#exhibition">展覽資訊</a>
         <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-ig">追蹤 IG</a>
@@ -601,15 +550,11 @@
       <div class="hero-content">
         <div class="hero-badge">畢業製作 新聞專題</div>
         <h2>空前計畫 不絕於耳</h2>
-        <p>專注解析飛機耳（氣壓性中耳炎）成因與緩解衛教<br>團隊：行動模式 畢業製作</p>
+        <p>專注解析飛機耳成因與緩解衛教<br>團隊：行動模式 畢業製作</p>
         <div class="hero-buttons">
-          <a href="#cause" class="btn-primary">閱讀專題報導 →</a>
-          <a href="#solutions" class="btn-secondary">查看緩解攻略</a>
+          <a href="https://youtu.be/rki4t5GlpEM" target="_blank" rel="noopener noreferrer" class="btn-primary">觀看新聞專題</a>
+          <a href="solutions.html" class="btn-secondary">查看緩解攻略</a>
         </div>
-      </div>
-      <div class="hero-visual">
-        <span>✈️</span>
-        <span>👂</span>
       </div>
     </div>
   </section>
@@ -646,51 +591,15 @@
 
   <section id="cause" class="info-section">
     <div class="info-container">
-      <h2 class="section-title">什麼是飛機耳（氣壓性中耳炎）？</h2>
+      <h2 class="section-title">什麼是飛機耳？</h2>
       <div class="section-line"></div>
       <div class="cause-box">
         <h3>氣壓快速變化，導致耳咽管無法排氣</h3>
-        <p>在飛機爬升與下降時，外部氣壓快速變化，使耳咽管來不及排氣與平衡內外壓力，便會引起耳朵悶脹、疼痛等不適感，也就是常見的飛機耳（氣壓性中耳炎）。</p>
+        <p>在飛機爬升與下降時，外部氣壓快速變化，使耳咽管來不及排氣與平衡內外壓力，便會引起耳朵悶脹、疼痛等不適感，也就是常見的飛機耳。</p>
         <div class="scenarios">
           <span class="scenario-tag">✈️ 飛機爬升與下降</span>
           <span class="scenario-tag">⛰️ 快速登山</span>
           <span class="scenario-tag">🤿 潛水</span>
-        </div>
-      </div>
-
-      <h2 id="solutions" class="section-title">緩解飛機耳的實用方法</h2>
-      <div class="section-line"></div>
-      <div class="solutions-grid">
-        <div class="solution-item">
-          <div class="solution-num">1</div>
-          <div class="solution-text">
-            <h4>配戴飛行耳塞</h4>
-            <p>減緩氣壓劇烈波動對耳膜的直接衝擊，降低起降時的不適。</p>
-          </div>
-        </div>
-
-        <div class="solution-item">
-          <div class="solution-num">2</div>
-          <div class="solution-text">
-            <h4>提前看醫生備常備藥</h4>
-            <p>容易鼻塞或有相關病史者，可先諮詢醫師並備妥適合的常備藥；實際用藥仍須依醫師或藥師指示。</p>
-          </div>
-        </div>
-
-        <div class="solution-item">
-          <div class="solution-num">3</div>
-          <div class="solution-text">
-            <h4>吃口香糖</h4>
-            <p>透過咀嚼動作牽引肌肉，幫助把耳咽管打開、平衡壓力。</p>
-          </div>
-        </div>
-
-        <div class="solution-item">
-          <div class="solution-num">4</div>
-          <div class="solution-text">
-            <h4>喝水</h4>
-            <p>配合吞嚥動作促進耳咽管開合，舒緩耳朵悶塞感。</p>
-          </div>
         </div>
       </div>
     </div>
