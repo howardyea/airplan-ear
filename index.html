@@ -72,18 +72,12 @@
       flex-shrink: 0;
     }
 
-    .logo-badge {
-      width: 40px;
+    .logo-area img {
       height: 40px;
-      border-radius: 50%;
-      background-color: var(--light-blue);
-      border: 2px solid var(--primary-blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 11px;
-      color: var(--primary-blue);
+      width: auto;
+      max-width: 120px;
+      border-radius: 6px;
+      object-fit: contain;
       flex-shrink: 0;
     }
 
@@ -431,10 +425,9 @@
         padding: 10px 16px;
       }
 
-      .logo-badge {
-        width: 36px;
-        height: 36px;
-        font-size: 10px;
+      .logo-area img {
+        height: 34px;
+        max-width: 92px;
       }
 
       .logo-text h1 {
@@ -577,10 +570,9 @@
 <body>
   <header>
     <div class="nav-container">
-            <a href="#" class="logo-area">
-        <img src="logo.png" alt="空前計畫 不絕於耳 Logo" style="height: 40px; width: auto; border-radius: 6px; object-fit: contain;">
+      <a href="#" class="logo-area">
+        <img src="logo.png" alt="空前計畫 不絕於耳 Logo">
         <div class="logo-text">
-
           <h1>空前計畫 不絕於耳</h1>
           <span>團隊：行動模式｜畢業製作專題</span>
         </div>
@@ -681,7 +673,7 @@
           <div class="solution-num">2</div>
           <div class="solution-text">
             <h4>提前看醫生備常備藥</h4>
-            <p>容易鼻塞或有相關病史者，可先諮詢醫師並備妥適合的常備藥。</p>
+            <p>容易鼻塞或有相關病史者，可先諮詢醫師並備妥適合的常備藥；實際用藥仍須依醫師或藥師指示。</p>
           </div>
         </div>
 
