@@ -35,6 +35,14 @@
       line-height: 1.65;
     }
 
+    /* 修正跳轉時被導覽列遮住的問題 */
+    section[id],
+    h2[id],
+    div[id],
+    footer[id] {
+      scroll-margin-top: 84px;
+    }
+
     header {
       background-color: var(--white);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
@@ -107,7 +115,7 @@
 
     .btn-ig {
       background-color: var(--dark-blue);
-      color: var(--white);
+      color: var(--white) !important;
       padding: 8px 16px;
       border-radius: 6px;
       font-weight: 700;
@@ -115,13 +123,12 @@
 
     .btn-ig:hover {
       background-color: var(--primary-blue);
-      color: var(--white);
     }
 
     .hero {
       background: linear-gradient(135deg, #07326c 0%, #1665c1 55%, #4fa3f7 100%);
       color: var(--white);
-      padding: 76px 20px;
+      padding: 88px 20px 80px;
     }
 
     .hero-container {
@@ -189,6 +196,8 @@
     .hero-visual {
       font-size: 100px;
       user-select: none;
+      line-height: 1.2;
+      flex-shrink: 0;
     }
 
     .section {
@@ -216,6 +225,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
+      align-items: stretch;
     }
 
     .card {
@@ -223,6 +233,8 @@
       border-radius: 14px;
       overflow: hidden;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
     }
 
     .card-img {
@@ -236,6 +248,7 @@
 
     .card-body {
       padding: 22px;
+      flex: 1;
     }
 
     .card-body h3 {
@@ -420,12 +433,79 @@
           <p>解析飛機爬升與下降、快速登山及潛水時，氣壓快速變化造成耳咽管無法及時排氣的不適感。</p>
         </div>
       </div>
+
       <div class="card">
         <div class="card-img">👂</div>
         <div class="card-body">
-          <h3>3招緩解耳壓不適</h3>
+          <h3>實用緩解耳壓攻略</h3>
           <p>整理配戴飛行耳塞、提前就醫備藥、嚼口香糖與喝水吞嚥等實用方法，協助平衡耳壓。</p>
         </div>
       </div>
+
       <div class="card" id="merch">
-        <div class="card-
+        <div class="card-img">🎧</div>
+        <div class="card-body">
+          <h3>專屬旅行周邊</h3>
+          <p>分層收納包、防壓耳塞與環保杯套，從細節守護每一趟飛行與戶外行程。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cause" class="info-section">
+    <div class="info-container">
+      <h2 class="section-title">什麼是飛機耳（氣壓性中耳炎）？</h2>
+      <div class="section-line"></div>
+      <div class="cause-box">
+        <h3>氣壓快速變化，導致耳咽管無法排氣</h3>
+        <p>在飛機爬升與下降時，外部氣壓快速變化，使耳咽管來不及排氣與平衡內外壓力，便會引起耳朵悶脹、疼痛等不適感，也就是常見的飛機耳（氣壓性中耳炎）。</p>
+        <div class="scenarios">
+          <span class="scenario-tag">✈️ 飛機爬升與下降</span>
+          <span class="scenario-tag">⛰️ 快速登山</span>
+          <span class="scenario-tag">🤿 潛水</span>
+        </div>
+      </div>
+
+      <h2 id="solutions" class="section-title">緩解飛機耳的實用方法</h2>
+      <div class="section-line"></div>
+      <div class="solutions-grid">
+        <div class="solution-item">
+          <div class="solution-num">1</div>
+          <div class="solution-text">
+            <h4>配戴飛行耳塞</h4>
+            <p>減緩氣壓劇烈波動對耳膜的直接衝擊，降低起降時的不適。</p>
+          </div>
+        </div>
+        <div class="solution-item">
+          <div class="solution-num">2</div>
+          <div class="solution-text">
+            <h4>提前看醫生備常備藥</h4>
+            <p>容易鼻塞或有相關病史者，可先諮詢醫師並備妥適合的常備藥。</p>
+          </div>
+        </div>
+        <div class="solution-item">
+          <div class="solution-num">3</div>
+          <div class="solution-text">
+            <h4>吃口香糖</h4>
+            <p>透過咀嚼動作牽引肌肉，幫助把耳咽管打開、平衡壓力。</p>
+          </div>
+        </div>
+        <div class="solution-item">
+          <div class="solution-num">4</div>
+          <div class="solution-text">
+            <h4>喝水</h4>
+            <p>配合吞嚥動作促進耳咽管開合，舒緩耳朵悶塞感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="exhibition">
+    <div class="footer-container">
+      <div>團隊名稱：行動模式｜專題名稱：空前計畫 不絕於耳</div>
+      <div>© 2026 空前計畫 不絕於耳 畢業製作專題</div>
+    </div>
+  </footer>
+</body>
+</html>
