@@ -1,486 +1,463 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>專題介紹 | 空前計畫 不絕於耳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #0b4fa2;
+      --dark-blue: #072f66;
+      --light-blue: #e8f2fc;
+      --text-dark: #1f2937;
+      --text-gray: #4b5563;
+      --bg-light: #f4f7fa;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.75;
+    }
+
+    header {
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--dark-blue);
+      flex-shrink: 0;
+    }
+
+    .logo-area img {
+      height: 40px;
+      width: auto;
+      max-width: 120px;
+      border-radius: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .logo-text h1 {
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 12px;
+      color: var(--text-gray);
+      display: block;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-size: 15px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active-link {
+      color: var(--primary-blue);
+      font-weight: 700;
+    }
+
+    .btn-ig {
+      background-color: var(--dark-blue);
+      color: var(--white) !important;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn-ig:hover {
+      background-color: var(--primary-blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      background-color: var(--dark-blue);
+      border-radius: 2px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-toggle.active span:nth-child(1) {
+      transform: translateY(7.5px) rotate(45deg);
+    }
+
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-toggle.active span:nth-child(3) {
+      transform: translateY(-7.5px) rotate(-45deg);
+    }
+
+    .page-banner {
+      background: linear-gradient(135deg, #07326c 0%, #1665c1 60%, #4fa3f7 100%);
+      color: var(--white);
+      padding: 56px 20px;
+      text-align: center;
+    }
+
+    .page-banner h2 {
+      font-size: 36px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .page-banner p {
+      opacity: 0.92;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    .card-box {
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 30px 32px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .card-box h3 {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--dark-blue);
+      margin-bottom: 14px;
+    }
+
+    .card-box p {
+      color: var(--text-gray);
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    .card-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .meta-item {
+      background-color: var(--light-blue);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--dark-blue);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      color: var(--text-dark);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .pillar-card {
+      background-color: var(--white);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      border-top: 4px solid var(--primary-blue);
+    }
+
+    .pillar-card h4 {
+      font-size: 17px;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+    }
+
+    .pillar-card p {
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-main {
+      background-color: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .btn-sub {
+      background-color: var(--light-blue);
+      color: var(--dark-blue);
+    }
+
+    footer {
+      background-color: var(--dark-blue);
+      color: var(--white);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .nav-container {
+        padding: 10px 16px;
+      }
+
+      .logo-area img {
+        height: 34px;
+        max-width: 92px;
+      }
+
+      .logo-text h1 {
+        font-size: 15px;
+      }
+
+      .logo-text span {
+        font-size: 11px;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--white);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 16px 18px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+        border-top: 1px solid #e5e7eb;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 12px 6px;
+        font-size: 15px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      nav a.btn-ig {
+        margin-top: 12px;
+        border-bottom: none;
+        padding: 11px 16px;
+      }
+
+      .page-banner {
+        padding: 40px 16px;
+      }
+
+      .page-banner h2 {
+        font-size: 28px;
+      }
+
+      .card-box {
+        padding: 22px 20px;
+      }
+
+      .meta-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="zh-Hant-TW"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;專題介紹 | 空前計畫 不絕於耳&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;display=swap" rel="stylesheet"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--primary-blue: #0b4fa2;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--dark-blue: #072f66;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--light-blue: #e8f2fc;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-dark: #1f2937;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text-gray: #4b5563;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg-light: #f4f7fa;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--white: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: "Noto Sans TC", sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-dark);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--bg-light);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.75;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 導覽列 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: sticky;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 100;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.nav-container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1140px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-area {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-area img {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 120px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: contain;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-shrink: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-text h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.2;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.logo-text span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-gray);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-dark);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 500;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: color 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav a:hover,</p>
-<p class="p1"><span class="Apple-converted-space">    </span>nav a.active-link {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--primary-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-ig {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--white) !important;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 8px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>white-space: nowrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-ig:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--primary-blue);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 漢堡選單按鈕（電腦版隱藏） */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-toggle {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 6px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 40px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-toggle span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 2.5px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 2px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.25s ease, opacity 0.25s ease;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-toggle.active span:nth-child(1) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(7.5px) rotate(45deg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-toggle.active span:nth-child(2) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.menu-toggle.active span:nth-child(3) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-7.5px) rotate(-45deg);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 頁面橫幅 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.page-banner {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: linear-gradient(135deg, #07326c 0%, #1665c1 60%, #4fa3f7 100%);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 56px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.page-banner h2 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 36px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.page-banner p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.92;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 主要內容區 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 960px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 48px 20px 64px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-box {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 30px 32px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-box h3 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 22px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 900;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-box p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-gray);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card-box p:last-child {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.meta-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(3, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.meta-item {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--light-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.meta-item strong {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 4px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.meta-item span {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-dark);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 三大主軸 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pillars-grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(3, 1fr);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pillar-card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 22px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-top: 4px solid var(--primary-blue);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pillar-card h4 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 17px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.pillar-card p {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text-gray);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 28px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 11px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 700;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: transform 0.2s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transform: translateY(-2px);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-main {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--primary-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.btn-sub {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--light-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 頁尾 */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>footer {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background-color: var(--dark-blue);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 24px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>/* 手機版 RWD */</p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 820px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.nav-container {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 10px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.logo-area img {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>height: 34px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>max-width: 92px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.logo-text h1 {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.logo-text span {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 11px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.menu-toggle {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>nav {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>top: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>right: 0;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>background-color: var(--white);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>align-items: stretch;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>gap: 0;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 8px 16px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);</p>
-<p class="p1"><span class="Apple-converted-space">        </span>border-top: 1px solid #e5e7eb;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>nav.open {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>nav a {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 12px 6px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>border-bottom: 1px solid #f1f5f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>nav a.btn-ig {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>margin-top: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>border-bottom: none;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 11px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.page-banner {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 40px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.page-banner h2 {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 28px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.card-box {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>padding: 22px 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>.meta-grid,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.pillars-grid {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: 1fr;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>gap: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="nav-container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="index.html" class="logo-area"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;img src="logo.png" alt="空前計畫 不絕於耳 Logo"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="logo-text"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1&gt;空前計畫 不絕於耳&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;團隊：行動模式｜畢業製作專題&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/a&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mainNav"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;span&gt;&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;nav id="mainNav"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="intro.html" class="active-link"&gt;專題介紹&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="index.html#cause"&gt;認識飛機耳&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="solutions.html"&gt;緩解攻略&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="merch.html"&gt;周邊商品&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="exhibition.html"&gt;展覽資訊&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-ig"&gt;追蹤 IG&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/nav&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;section class="page-banner"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;專題介紹&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;從新聞專題出發，讓更多人聽見飛行中的耳壓困擾&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-box"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h3&gt;創作緣起&lt;/h3&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;許多旅客在搭機爬升與下降、快速登山或潛水時，都會遇到耳朵悶脹甚至刺痛的「飛機耳」，卻常以為只是短暫不適而忽略事前準備與正確的舒緩方式。&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;團隊「行動模式（Action Mode）」以畢業製作新聞專題為核心，透過實際訪談、視覺化圖解與淺顯易懂的衛教整理，讓大家在出發前就能做好準備，安心享受每一趟旅程。&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="meta-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="meta-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;專題名稱&lt;/strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;空前計畫 不絕於耳&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="meta-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;製作團隊&lt;/strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;行動模式（Action Mode）&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="meta-item"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;strong&gt;核心主題&lt;/strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;飛機耳成因解析與緩解衛教&lt;/span&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="pillars-grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pillar-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h4&gt;新聞專題報導&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;以影像與訪談拆解氣壓變化對耳朵的影響，將專業知識轉化為貼近生活的內容。&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pillar-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h4&gt;實用緩解攻略&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;整理行前與飛行途中可立即執行的 4 個舒緩方法，降低耳壓不適的困擾。&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pillar-card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h4&gt;旅行周邊企劃&lt;/h4&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;設計結合專題視覺的帆布包、杯套、保溫杯、護頸枕與耳塞盒等隨身配件。&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://youtu.be/rki4t5GlpEM" target="_blank" rel="noopener noreferrer" class="btn btn-main"&gt;觀看新聞專題&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="solutions.html" class="btn btn-sub"&gt;查看緩解攻略&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="merch.html" class="btn btn-sub"&gt;瀏覽周邊商品&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="index.html" class="btn btn-sub"&gt;回到首頁&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;footer&gt;© 2026 空前計畫 不絕於耳 畢業製作專題&lt;/footer&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const menuToggle = document.getElementById('menuToggle');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const mainNav = document.getElementById('mainNav');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>menuToggle.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const isOpen = mainNav.classList.toggle('open');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>menuToggle.classList.toggle('active', isOpen);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>menuToggle.setAttribute('aria-expanded', isOpen);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>mainNav.querySelectorAll('a').forEach(link =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>link.addEventListener('click', () =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>mainNav.classList.remove('open');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>menuToggle.classList.remove('active');</p>
-<p class="p1"><span class="Apple-converted-space">        </span>menuToggle.setAttribute('aria-expanded', 'false');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>});</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo-area">
+        <img src="logo.png" alt="空前計畫 不絕於耳 Logo">
+        <div class="logo-text">
+          <h1>空前計畫 不絕於耳</h1>
+          <span>團隊：行動模式｜畢業製作專題</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="mainNav">
+        <a href="intro.html" class="active-link">專題介紹</a>
+        <a href="index.html#cause">認識飛機耳</a>
+        <a href="solutions.html">緩解攻略</a>
+        <a href="merch.html">周邊商品</a>
+        <a href="exhibition.html">展覽資訊</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn-ig">追蹤 IG</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <h2>專題介紹</h2>
+    <p>從新聞專題出發，讓更多人聽見飛行中的耳壓困擾</p>
+  </section>
+
+  <main class="container">
+    <div class="card-box">
+      <h3>創作緣起</h3>
+      <p>許多旅客在搭機爬升與下降、快速登山或潛水時，都會遇到耳朵悶脹甚至刺痛的「飛機耳」，卻常以為只是短暫不適而忽略事前準備與正確的舒緩方式。</p>
+      <p>團隊「行動模式（Action Mode）」以畢業製作新聞專題為核心，透過實際訪談、視覺化圖解與淺顯易懂的衛教整理，讓大家在出發前就能做好準備，安心享受每一趟旅程。</p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>專題名稱</strong>
+          <span>空前計畫 不絕於耳</span>
+        </div>
+        <div class="meta-item">
+          <strong>製作團隊</strong>
+          <span>行動模式（Action Mode）</span>
+        </div>
+        <div class="meta-item">
+          <strong>核心主題</strong>
+          <span>飛機耳成因解析與緩解衛教</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <h4>新聞專題報導</h4>
+        <p>以影像與訪談拆解氣壓變化對耳朵的影響，將專業知識轉化為貼近生活的內容。</p>
+      </div>
+      <div class="pillar-card">
+        <h4>實用緩解攻略</h4>
+        <p>整理行前與飛行途中可立即執行的 4 個舒緩方法，降低耳壓不適的困擾。</p>
+      </div>
+      <div class="pillar-card">
+        <h4>旅行周邊企劃</h4>
+        <p>設計結合專題視覺的帆布包、杯套、保溫杯、護頸枕與耳塞盒等隨身配件。</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="https://youtu.be/rki4t5GlpEM" target="_blank" rel="noopener noreferrer" class="btn btn-main">觀看新聞專題</a>
+      <a href="solutions.html" class="btn btn-sub">查看緩解攻略</a>
+      <a href="merch.html" class="btn btn-sub">瀏覽周邊商品</a>
+      <a href="index.html" class="btn btn-sub">回到首頁</a>
+    </div>
+  </main>
+
+  <footer>© 2026 空前計畫 不絕於耳 畢業製作專題</footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.classList.toggle('active', isOpen);
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.classList.remove('active');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
 </body>
 </html>
