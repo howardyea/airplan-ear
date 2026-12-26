@@ -221,18 +221,22 @@
     }
 
     .btn-primary,
-    .btn-secondary {
+    .btn-secondary,
+    .btn-version {
+      font-family: inherit;
+      cursor: pointer;
       text-decoration: none;
       padding: 12px 22px;
       border-radius: 8px;
       font-weight: 700;
       font-size: 15px;
       display: inline-block;
-      transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, opacity 0.2s, box-shadow 0.2s, background-color 0.2s;
     }
 
     .btn-primary:hover,
-    .btn-secondary:hover {
+    .btn-secondary:hover,
+    .btn-version:hover {
       transform: translateY(-2px);
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
     }
@@ -240,12 +244,48 @@
     .btn-primary {
       background-color: var(--white);
       color: var(--dark-blue);
+      border: none;
     }
 
     .btn-secondary {
       background-color: transparent;
       color: var(--white);
       border: 2px solid var(--white);
+    }
+
+    .video-versions {
+      display: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .video-versions.open {
+      display: flex;
+    }
+
+    .btn-version {
+      background-color: var(--primary-blue);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .btn-version.alt {
+      background-color: var(--dark-blue);
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* 區塊標題 */
@@ -528,13 +568,15 @@
         margin-bottom: 24px;
       }
 
-      .hero-buttons {
+      .hero-buttons,
+      .video-versions {
         justify-content: center;
         gap: 10px;
       }
 
       .btn-primary,
-      .btn-secondary {
+      .btn-secondary,
+      .btn-version {
         padding: 10px 18px;
         font-size: 14px;
       }
@@ -623,9 +665,12 @@
         <h2>空前計畫 不絕於耳</h2>
         <p>專注解析飛機耳成因與緩解衛教<br>團隊：行動模式 畢業製作</p>
         <div class="hero-buttons">
-          <a href="https://youtu.be/-BujpPYkOJo" target="_blank" rel="noopener noreferrer" class="btn-primary">觀看 5 分鐘版本</a>
-          <a href="https://youtu.be/op8LrFWotTA" target="_blank" rel="noopener noreferrer" class="btn-primary">觀看完整版</a>
+          <button type="button" id="watchProjectBtn" class="btn-primary" aria-expanded="false" aria-controls="videoVersions">觀看空前計畫 不絕於耳</button>
           <a href="solutions.html" class="btn-secondary">查看緩解攻略</a>
+        </div>
+        <div id="videoVersions" class="video-versions" role="region" aria-label="選擇影片版本">
+          <a href="https://youtu.be/op8LrFWotTA" target="_blank" rel="noopener noreferrer" class="btn-version">完整版</a>
+          <a href="https://youtu.be/-BujpPYkOJo" target="_blank" rel="noopener noreferrer" class="btn-version alt">五分鐘版</a>
         </div>
       </div>
     </div>
@@ -709,6 +754,8 @@
   <script>
     const menuToggle = document.getElementById('menuToggle');
     const mainNav = document.getElementById('mainNav');
+    const watchProjectBtn = document.getElementById('watchProjectBtn');
+    const videoVersions = document.getElementById('videoVersions');
 
     menuToggle.addEventListener('click', () => {
       const isOpen = mainNav.classList.toggle('open');
@@ -722,6 +769,11 @@
         menuToggle.classList.remove('active');
         menuToggle.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    watchProjectBtn.addEventListener('click', () => {
+      const isOpen = videoVersions.classList.toggle('open');
+      watchProjectBtn.setAttribute('aria-expanded', isOpen);
     });
   </script>
 </body>
